@@ -1,0 +1,21 @@
+﻿# Bí mật & cấu hình máy local
+.env
+backend/.env
+*.local
+local.properties
+
+# Gradle & build artifacts
+.gradle/
+build/
+**/build/
+.kotlin/
+out/
+
+# IDE & OS
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# File PDF test mẫu nếu không muốn đẩy lên Git
+*.pdf
