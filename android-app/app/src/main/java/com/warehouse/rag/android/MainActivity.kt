@@ -6,6 +6,7 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -62,6 +63,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
@@ -77,25 +79,48 @@ import com.warehouse.rag.android.data.ChatRoleDto
 import com.warehouse.rag.android.ui.WarehouseViewModel
 import java.util.Locale
 
+private object WarehouseColors {
+    val Primary = Color(0xFF2D5A00)
+    val HeaderStart = Color(0xFF1E4620)
+    val HeaderMid = Color(0xFF2F5F10)
+    val HeaderEnd = Color(0xFF4A7A2E)
+    val StatStart = Color(0xFF1B4332)
+    val Background = Color(0xFFF6F7FB)
+    val SurfaceBackground = Color(0xFFF8F9FA)
+    val TextPrimary = Color(0xFF111827)
+    val TextSecondary = Color(0xFF8A90A6)
+    val Border = Color(0xFFE6E8F0)
+    val OkText = Color(0xFF1B8A4B)
+    val OkBackground = Color(0xFFE3F6EA)
+    val WarnText = Color(0xFFC26A00)
+    val WarnBackground = Color(0xFFFFF3DC)
+    val Danger = Color(0xFFD32F2F)
+    val PrimaryContainer = Color(0xFFE3EDD5)
+}
+
 private val WarehouseColorScheme = lightColorScheme(
-    primary = Color(0xFF176B87),
+    primary = WarehouseColors.Primary,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFD8F0F6),
-    onPrimaryContainer = Color(0xFF103B4A),
-    secondary = Color(0xFF2D7668),
+    primaryContainer = WarehouseColors.PrimaryContainer,
+    onPrimaryContainer = WarehouseColors.TextPrimary,
+    secondary = WarehouseColors.StatStart,
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFD9F2EA),
-    onSecondaryContainer = Color(0xFF143D34),
-    background = Color(0xFFF4F8FA),
-    onBackground = Color(0xFF18252D),
+    secondaryContainer = WarehouseColors.OkBackground,
+    onSecondaryContainer = WarehouseColors.TextPrimary,
+    tertiary = WarehouseColors.WarnText,
+    onTertiary = Color.White,
+    tertiaryContainer = WarehouseColors.WarnBackground,
+    onTertiaryContainer = WarehouseColors.TextPrimary,
+    background = WarehouseColors.Background,
+    onBackground = WarehouseColors.TextPrimary,
     surface = Color(0xFFFFFFFF),
-    onSurface = Color(0xFF18252D),
-    surfaceVariant = Color(0xFFEAF1F4),
-    onSurfaceVariant = Color(0xFF46565F),
-    outline = Color(0xFFB8C8CE),
-    error = Color(0xFFBA1A1A),
-    errorContainer = Color(0xFFFFEDEA),
-    onErrorContainer = Color(0xFF410002)
+    onSurface = WarehouseColors.TextPrimary,
+    surfaceVariant = WarehouseColors.SurfaceBackground,
+    onSurfaceVariant = WarehouseColors.TextSecondary,
+    outline = WarehouseColors.Border,
+    error = WarehouseColors.Danger,
+    errorContainer = Color(0xFFFDE8E7),
+    onErrorContainer = WarehouseColors.TextPrimary
 )
 
 class MainActivity : ComponentActivity() {
@@ -134,17 +159,27 @@ fun WarehouseRagScreen(
         containerColor = MaterialTheme.colorScheme.background,
         topBar = {
             TopAppBar(
+                modifier = Modifier.background(
+                    Brush.horizontalGradient(
+                        listOf(
+                            WarehouseColors.HeaderStart,
+                            WarehouseColors.HeaderMid,
+                            WarehouseColors.HeaderEnd
+                        )
+                    )
+                ),
                 title = {
                     Column {
                         Text(
                             text = "Trợ lý kho",
                             style = MaterialTheme.typography.titleLarge,
-                            fontWeight = FontWeight.Bold
+                            fontWeight = FontWeight.Bold,
+                            color = Color.White
                         )
                         Text(
                             text = "Tra cứu quy trình từ tài liệu",
                             style = MaterialTheme.typography.labelMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = Color.White.copy(alpha = 0.82f)
                         )
                     }
                 },
@@ -154,13 +189,13 @@ fun WarehouseRagScreen(
                             .padding(start = 12.dp)
                             .size(42.dp),
                         shape = RoundedCornerShape(14.dp),
-                        color = MaterialTheme.colorScheme.primaryContainer
+                        color = Color.White.copy(alpha = 0.16f)
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
                                 imageVector = Icons.Filled.Inventory2,
                                 contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary
+                                tint = Color.White
                             )
                         }
                     }
@@ -169,19 +204,23 @@ fun WarehouseRagScreen(
                     IconButton(onClick = { viewModel.refreshAll() }) {
                         Icon(
                             imageVector = Icons.Filled.Refresh,
-                            contentDescription = "Làm mới dữ liệu"
+                            contentDescription = "Làm mới dữ liệu",
+                            tint = Color.White
                         )
                     }
                     IconButton(onClick = { viewModel.clearHistory() }) {
                         Icon(
                             imageVector = Icons.Filled.DeleteOutline,
                             contentDescription = "Xóa lịch sử trò chuyện",
-                            tint = MaterialTheme.colorScheme.error
+                            tint = Color.White
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.surface
+                    containerColor = Color.Transparent,
+                    navigationIconContentColor = Color.White,
+                    titleContentColor = Color.White,
+                    actionIconContentColor = Color.White
                 )
             )
         },
@@ -210,7 +249,9 @@ fun WarehouseRagScreen(
                             shape = RoundedCornerShape(18.dp),
                             colors = OutlinedTextFieldDefaults.colors(
                                 focusedBorderColor = MaterialTheme.colorScheme.primary,
-                                unfocusedBorderColor = MaterialTheme.colorScheme.outline
+                                unfocusedBorderColor = MaterialTheme.colorScheme.outline,
+                                focusedLabelColor = MaterialTheme.colorScheme.primary,
+                                cursorColor = MaterialTheme.colorScheme.primary
                             ),
                             singleLine = false,
                             maxLines = 3,
@@ -369,7 +410,7 @@ fun WarehouseRagScreen(
                         Icon(
                             imageVector = Icons.Filled.Description,
                             contentDescription = null,
-                            tint = MaterialTheme.colorScheme.secondary
+                            tint = WarehouseColors.OkText
                         )
                         Spacer(modifier = Modifier.width(10.dp))
                         Text(
@@ -512,7 +553,7 @@ private fun MessageBubbleCard(message: ChatMessageItemDto) {
                         modifier = Modifier.size(32.dp),
                         shape = CircleShape,
                         color = if (isUser) {
-                            MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+                            MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)
                         } else {
                             MaterialTheme.colorScheme.secondaryContainer
                         }
